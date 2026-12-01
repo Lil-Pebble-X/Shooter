@@ -24,6 +24,8 @@ AZombieCharacter::AZombieCharacter()
 	
 	GetMesh()->SetCollisionResponseToChannel(ECC_Visibility, ECR_Block);
 
+	GetMesh()->bEnableUpdateRateOptimizations = true; // URO: zombies that are small on screen skip animation frames (update + evaluation).
+
 	AbilitySystemComponent = CreateDefaultSubobject<UBaseAbilitySystemComponent>("AbilitySystemComponent");
 	AbilitySystemComponent->SetIsReplicated(true);
 	AbilitySystemComponent->SetReplicationMode(EGameplayEffectReplicationMode::Minimal);
