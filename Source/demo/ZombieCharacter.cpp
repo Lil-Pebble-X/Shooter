@@ -26,6 +26,10 @@ AZombieCharacter::AZombieCharacter()
 
 	GetMesh()->bEnableUpdateRateOptimizations = true; // URO: zombies that are small on screen skip animation frames (update + evaluation).
 
+	// Skip pushing bones to physics bodies on URO interpolated frames (only on evaluated frames).
+	// Trade-off: hit boxes for Visibility traces can lag up to 2 frames behind the visible pose.
+	GetMesh()->bSkipKinematicUpdateWhenInterpolating = true;
+
 	AbilitySystemComponent = CreateDefaultSubobject<UBaseAbilitySystemComponent>("AbilitySystemComponent");
 	AbilitySystemComponent->SetIsReplicated(true);
 	AbilitySystemComponent->SetReplicationMode(EGameplayEffectReplicationMode::Minimal);
