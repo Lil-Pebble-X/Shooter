@@ -34,6 +34,12 @@ AZombieCharacter::AZombieCharacter()
 	// Trade-off: bounds can lag up to 2 frames, so fast-moving limbs near the screen edge may be culled or cast shadows late.
 	GetMesh()->bSkipBoundsUpdateWhenInterpolating = true;
 
+	// Living zombies don't need mesh physics bodies: all hits land on the capsule, and the mesh ignores Pawn.
+	// NoCollision skips creating the physics state, so bones are never pushed to bodies (neither from animation nor from movement).
+	// MulticastHandleDeath switches to QueryAndPhysics, which recreates the bodies for the ragdoll.
+	// Re-evaluate if we add headshots or radial damage, since those would need mesh bodies.
+	GetMesh()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+
 	AbilitySystemComponent = CreateDefaultSubobject<UBaseAbilitySystemComponent>("AbilitySystemComponent");
 	AbilitySystemComponent->SetIsReplicated(true);
 	AbilitySystemComponent->SetReplicationMode(EGameplayEffectReplicationMode::Minimal);
